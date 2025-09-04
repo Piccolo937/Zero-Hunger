@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Hunger PH</title>
+    <style>
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #0097A7; /* Cyan */
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        /* Donate Button */
+        .donate-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background-color: #FFD700; /* Gold */
+            color: #333;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .donate-btn:hover {
+            background-color: #ffea6d;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #FFD700; /* Gold */
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #333;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 1rem 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: #0097A7;
+            border-bottom: 3px solid #0097A7;
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 1rem;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #0097A7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stories cards */
+        .story {
+            margin-bottom: 2rem;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .story img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            display: block;
+            margin: 1rem auto;
+        }
+
+        /* Hotlines */
+        .hotlines ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .hotlines li {
+            background: #f2f2f2;
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-left: 5px solid #FFD700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0097A7;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-top: 3px solid #FFD700;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Zero Hunger PH</h1>
+        <p>Together, let’s fight hunger in the Philippines</p>
+        <a href="https://redcross.org.ph/donate" target="_blank" class="donate-btn">
+            Donate / Volunteer Today
+        </a>
+    </header>
+
+    <nav id="navbar">
+        <a href="#stories" class="active">Stories</a>
+        <a href="#hotlines">Hotlines</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section id="stories" class="stories">
+        <h2>Stories</h2>
+        <div class="story">
+            <h3>Pagpag Documentary</h3>
+            <img src="pagpag.jpg" alt="Pagpag documentary illustration">
+            <p>
+                In the Philippines, "pagpag" refers to leftover food scavenged from garbage and
+                re-cooked for consumption. This tragic reality highlights the extreme hunger and poverty
+                that many Filipinos face daily.
+            </p>
+        </div>
+
+        <div class="story">
+            <h3>Community Pantry Movement</h3>
+            <img src="pantry.webp" alt="Community pantry in the Philippines">
+            <p>
+                In 2021, the community pantry initiative became a symbol of hope. Filipinos shared food
+                and essentials with the motto "Magbigay ayon sa kakayahan, kumuha batay sa pangangailangan"
+                ("Give what you can, take what you need").
+            </p>
+        </div>
+    </section>
+
+    <section id="hotlines" class="hotlines">
+        <h2>Food & Hunger Hotlines (Philippines)</h2>
+        <ul>
+            <li><strong>DSWD Disaster Response Operations:</strong> 0932-933-3251</li>
+            <li><strong>Philippine Red Cross Hotline:</strong> 143</li>
+            <li><strong>Rise Against Hunger Philippines:</strong> (02) 8548-5965</li>
+            <li><strong>Feeding Metro Manila:</strong> feedingmetromanila@gmail.com</li>
+        </ul>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+        <p>
+            This website was created by BSIT-MWA students to raise awareness about hunger in the Philippines.
+            By sharing real stories and providing hotlines, we aim to inspire action and show that even small
+            efforts can make a big difference in achieving Sustainable Development Goal 2: Zero Hunger.
+        </p>
+    </section>
+
+    <footer>
+        <p>Group 5 | BSIT-MWA | Zero Hunger PH</p>
+    </footer>
+
+    <script>
+        // Highlight nav link when section in view
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
